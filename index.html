@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect a measured, 24 mm mismatch between two Blender walkway modules. Download the static mesh seam checker and reproduce both cases.">
+<title>Modular Seam Check · Blender 5.3</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f5f5f1;color:#18282d;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{margin:auto;width:min(1360px,91%)}header{min-height:78px;border-bottom:1px solid #c9d0ce;display:flex;justify-content:space-between;align-items:center;gap:20px}
+a{color:inherit;text-underline-offset:4px}.brand{display:flex;gap:12px;font-size:18px;align-items:center;line-height:1.15;letter-spacing:-.55px;font-weight:750}
+button,.dl{font:600 14px system-ui;cursor:pointer;color:inherit;border:0;padding:12px 17px;background:none;text-decoration:none}
+.dl{background:#18282d;color:white;border-radius:5px;display:flex;align-items:center;gap:10px}
+.dl:hover{background:#32525d}svg{display:block}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c46c1b;outline-offset:3px}
+.lead{display:grid;grid-template-columns: .78fr 1.3fr;gap:4.25%;align-items:center;padding:38px 0 32px}
+.lab,small,code,output{font-family:Consolas,Menlo,monospace}.lab,small{font-size:12px;letter-spacing:.085em;font-weight:600;text-transform:uppercase}
+.lab{display:flex;align-items:center;gap:10px;color:#475c62}.lab:before{content:'';height:11px;width:11px;background:#eb9a22;transform:skew(-17deg)}
+h1{font-size:clamp(38px,4.3vw,64px);margin:21px 0 20px;letter-spacing:-.059em;line-height:1.03;font-weight:710}
+p{margin:0;line-height:1.57;color:#4d6268}p.desc{max-width:42ch;font-size:clamp(16px,1.27vw,18px)}
+.source{display:inline-block;margin-top:22px;font-size:14px;font-weight:600}
+figure{overflow:hidden;margin:0;background:#dae1e2;border-radius:9px}
+#asset{display:block;width:100%;height:auto;aspect-ratio:1560/930;object-fit:cover}
+figcaption{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #adbebf9e;background:#e8edeb}
+figcaption button{flex:1;white-space:nowrap;min-height:48px;position:relative;line-height:22px}
+figcaption button[aria-pressed=true]{color:white;background:#204451}figcaption button[aria-pressed=false]:hover{background:#d0dcdb}figcaption button:focus-visible{outline-offset:-4px}
+.readout{display:grid;grid-template-columns:1fr 2.4fr;gap:7%;background:#152a31;color:white;padding:30px 40px;border-radius:9px;align-items:center;min-height:212px}
+.measure{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#c0d1d2}
+.signal{color:#ffbe5b;display:inline-flex;align-items:center;gap:7px}.signal::before{content:'';width:9px;height:9px;background:currentColor;border-radius:50%}
+.signal.pass{color:#81ddbd}.value{font-size:clamp(40px,4.3vw,64px);font-weight:590;letter-spacing:-.055em;line-height:1.2;margin:7px 0 10px;font-variant-numeric:tabular-nums}
+.value span{font-size:20px;letter-spacing:0;color:#c4d1d2}
+#reason{display:block;max-width:39ch;color:#cbdbdb;min-height:42px;font-size:14px}
+.chart{min-width:0}.stat{display:flex;gap:8px;justify-content:space-between;color:#c4d5d6;align-items:center;flex-wrap:wrap}
+.output{color:#fff;font-size:14px;letter-spacing:0}svg.graph{width:100%;height:82px;margin:12px 0 1px;overflow:visible}
+input{position:relative;accent-color:#ffc462;margin:1px 0 0;width:100%;cursor:pointer}.chart .plot{margin-inline:7px}#dot{background:#ffba46;border:2px solid #172c30;position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.plot{position:relative}.ends{display:flex;justify-content:space-between;color:#c4d5d6;font-size:12px}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;margin:40px 0}
+.how div{border-top:1px solid #c4cdcc;padding-top:15px}.how h2{font-size:18px;margin:.35em 0;letter-spacing:-.03em}.how p{font-size:14px}
+code{font-size:13px;color:#244954;overflow-wrap:anywhere}
+footer{display:flex;align-items:center;padding:20px 0 36px;border-top:1px solid #c4cdcc;justify-content:space-between;gap:10px;color:#526367;flex-wrap:wrap;font-size:13px}
+@media(max-width:940px){.lead{grid-template-columns:1fr 1.2fr;gap:3%}.readout{padding:26px;gap:4%;grid-template-columns:.95fr 1.65fr}figcaption button{font-size:13px;padding:10px 8px}}
+@media(max-width:750px){header{min-height:65px;gap:9px}.brand{font-size:16px;gap:6px}.brand svg{width:27px;min-width:27px}.dl{padding:10px;font-size:13px;gap:5px;white-space:nowrap}.lead{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:25px 0 15px}h1{font-size:clamp(34px,8.9vw,49px);margin:12px 0 12px}.source{margin-top:13px}p.desc{max-width:48ch;font-size:15px}.how{display:block;margin:26px 0}.how div{margin:16px 0;padding-top:10px}.readout{display:block;padding:21px 19px}.chart{padding-top:20px;border-top:1px solid #395057;margin-top:19px}.output{font-size:13px}.lab,small{font-size:11px}.value{margin:4px 0 6px}#reason{min-height:auto}figcaption button{padding:11px 5px;font-size:12px}svg.graph{height:70px}.stat{gap:4px}.value span{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 6H14V12H8V24H14V30H2Z M34 6H22V12H28V24H22V30H34Z" fill="#183137"/><path d="M19 5L15 31" stroke="#dc8713" stroke-width="3.5"/></svg>Modular Seam Check</div>
+<a class="dl" href="modular_seam_check.py" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Get add-on</a>
+</header>
+<main>
+<section class="lead">
+<div>
+<div class="lab">Blender 5.3 · Mesh inspection</div>
+<h1>The ends meet.<br>Check the middle.</h1>
+<p class="desc">Two walkway modules line up at both ends. Halfway across the joint, one deck rises 24 mm. Compare the edge profiles to catch a step that an endpoint check would miss.</p>
+<a class="source" href="https://github.com/huangyuanv/modular-seam-check">Source &amp; test files ↗</a>
+</div>
+<figure>
+<img id="asset" src="assembly.webp" width="1560" height="930" alt="Two industrial walkway sections marked K01 and K02 meet across one joint.">
+<figcaption role="group" aria-label="Example and camera">
+<button aria-pressed="true" data-view="0">Assembly</button>
+<button aria-pressed="false" data-view="1">Raised edge</button>
+<button aria-pressed="false" data-view="2">Flat control</button>
+</figcaption>
+</figure>
+</section>
+<section class="readout" aria-label="Blender fixture measurements">
+<div aria-live="polite">
+<div class="measure"><small class="signal" id="flag">Review</small><small>1 mm tolerance</small></div>
+<div class="value"><b id="value">24.00</b> <span>mm peak</span></div>
+<span id="reason">The red cut face in the close-up marks the raised part of the second deck.</span>
+</div>
+<div class="chart">
+<div class="stat"><small><label for="point">Trace across joint</label></small><output for="point" id="spot" class="output">50% · 24.00 mm</output></div>
+<div class="plot">
+<svg class="graph" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path fill="none" d="M0 10H100M0 50H100M0 90H100 M0 0V96M25 0V96M50 0V96M75 0V96M100 0V96" vector-effect="non-scaling-stroke" stroke="#3e555e" stroke-dasharray="3 4"/>
+<path id="fill" d="M0 90L50 10 100 90Z" fill="#f0a535" opacity=".12"/>
+<path id="trace" d="M0 90L50 10 100 90" fill="none" stroke="#ffba46" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+<path id="ruler" d="M50 10V96" stroke="#c2d2d3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg><div id="dot" style="left:50%;top:10%"></div></div>
+<input type="range" id="point" min="0" max="100" step="1" value="50" aria-describedby="spot">
+<div class="ends"><span>Near edge</span><span>Far edge</span></div>
+</div>
+</section>
+<section class="how" aria-label="Run it in Blender">
+<div><small>01 / Prepare</small><h2>Mark both edges</h2><p>Give the outgoing mesh a <code>SEAM_OUT</code> vertex group and its neighbor a <code>SEAM_IN</code> group. Each should form one open chain.</p></div>
+<div><small>02 / Measure</small><h2>Select the pair</h2><p>Use Object Mode and select the outgoing mesh last. Open the Item sidebar, choose Measure join and set the tolerance in millimeters.</p></div>
+<div><small>03 / Verify</small><h2>Read the peak offset</h2><p>The checker tests corresponding points along both profiles. It leaves the meshes intact. See the <a href="measurements.json">Blender results</a> and <a href="https://github.com/huangyuanv/modular-seam-check#limits">limits</a>.</p></div>
+</section>
+</main>
+<footer><span>Original Blender study · OpenAI Codex for huangyuanv</span><a href="COPYING">Code licensed under GPL 3.0 or later</a></footer>
+<script>
+(function(){
+ const pick=id=>document.getElementById(id);
+ const choices=[...document.querySelectorAll('button[data-view]')];
+ const cases=[
+   ['assembly.webp','Two industrial walkway sections marked K01 and K02 meet across one joint.'],
+   ['raised.webp','Close view showing the red cut face of the second deck at the 24 mm step.'],
+   ['flat.webp','Same view after setting both reference edges to the same elevation.']
+ ];
+ let flat=false;
+ const fmt=x=>x.toFixed(2);
+ function trace(){
+   const p=Number(pick('point').value);
+   const dz=flat?0:24*(1-Math.abs(p-50)/50);
+   const y=90-dz/24*80;
+   pick('spot').textContent=p+'% · '+fmt(dz)+' mm';
+   pick('point').setAttribute('aria-valuetext',p+' percent, '+fmt(dz)+' millimeters');
+   pick('dot').style.left=p+'%';pick('dot').style.top=y+'%';
+   pick('ruler').setAttribute('d','M'+p+' '+y+'V96');
+ }
+ function choose(i){
+   flat=i===2;
+   choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+   pick('asset').src=cases[i][0];pick('asset').alt=cases[i][1];
+   pick('flag').textContent=flat?'Pass':'Review'; pick('flag').classList.toggle('pass',flat);
+   pick('value').textContent=flat?'0.00':'24.00';
+   pick('reason').textContent=flat?'Both edges coincide even though one has three vertices and the other has five.':'The red cut face in the close-up marks the raised part of the second deck.';
+   pick('fill').style.visibility=flat?'hidden':'visible';
+   pick('trace').setAttribute('d',flat?'M0 90H100':'M0 90L50 10 100 90');
+   pick('trace').setAttribute('stroke',flat?'#81ddbd':'#ffba46');
+   pick('dot').style.background=flat?'#81ddbd':'#ffba46';
+   trace();
+ }
+ pick('point').addEventListener('input',trace);
+ choices.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+ trace();
+})();
+</script>
+</body></html>

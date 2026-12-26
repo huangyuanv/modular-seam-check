@@ -1,0 +1,78 @@
+{
+  "application": "Blender 5.3.0",
+  "meters_per_unit": 1,
+  "profiles": {
+    "assembly": {
+      "peak_mm": 24.000000208616257,
+      "delta_mm": [
+        0.0,
+        0.0,
+        24.000000208616257
+      ],
+      "position": 0.5,
+      "reversed_input": true,
+      "out_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "in_point": [
+        0.0,
+        0.0,
+        0.024000000208616257
+      ],
+      "passed": false,
+      "tolerance_mm": 1.0,
+      "out_size": 3,
+      "in_size": 5
+    },
+    "raised": {
+      "peak_mm": 24.000000208616257,
+      "delta_mm": [
+        0.0,
+        0.0,
+        24.000000208616257
+      ],
+      "position": 0.5,
+      "reversed_input": true,
+      "out_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "in_point": [
+        0.0,
+        0.0,
+        0.024000000208616257
+      ],
+      "passed": false,
+      "tolerance_mm": 1.0,
+      "out_size": 3,
+      "in_size": 5
+    },
+    "flat": {
+      "peak_mm": 0.0,
+      "delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "position": 0.0,
+      "reversed_input": true,
+      "out_point": [
+        0.0,
+        -0.9200000166893005,
+        0.0
+      ],
+      "in_point": [
+        0.0,
+        -0.9200000166893005,
+        0.0
+      ],
+      "passed": true,
+      "tolerance_mm": 1.0,
+      "out_size": 3,
+      "in_size": 5
+    }
+  }
+}
